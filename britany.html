@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Britany ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(#050d1f,#0b1d3a,#ff8fcf);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+padding:30px;
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:2.5em;
+margin-top:40px;
+animation:fade 3s;
+}
+
+p{
+font-size:1.2em;
+line-height:1.6;
+}
+
+button{
+padding:15px 25px;
+font-size:16px;
+border:none;
+border-radius:30px;
+background:white;
+cursor:pointer;
+transition:.4s;
+box-shadow:0 0 10px #fff;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #fff;
+}
+
+.carta{
+opacity:0;
+max-height:0;
+overflow:hidden;
+transition:1.5s;
+background:rgba(255,255,255,0.15);
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+.carta.mostrar{
+opacity:1;
+max-height:900px;
+padding:20px;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1;}
+}
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:.2}
+to{opacity:1}
+}
+
+.shooting{
+position:fixed;
+width:2px;
+height:80px;
+background:linear-gradient(white,transparent);
+opacity:0.8;
+transform:rotate(45deg);
+animation:shoot 1s linear;
+}
+
+@keyframes shoot{
+0%{transform:translateX(0) translateY(0) rotate(45deg); opacity:1;}
+100%{transform:translateX(-400px) translateY(400px) rotate(45deg); opacity:0;}
+}
+
+.heart{
+position:fixed;
+color:white;
+font-size:20px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh); opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh); opacity:0;}
+}
+
+.constellation{
+position:fixed;
+top:15%;
+left:50%;
+transform:translateX(-50%);
+opacity:.8;
+}
+
+.constellation span{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 6px white;
+}
+
+.galeria{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+gap:10px;
+}
+
+.galeria img{
+width:100%;
+border-radius:10px;
+}
+
+.contador{
+margin:20px;
+font-size:1.1em;
+}
+
+.final{
+margin-top:40px;
+font-size:1.3em;
+opacity:.9;
+}
+#fireworks{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Feliz Cumpleaños Britany ❤️</h1>
+
+<p>
+Hoy no quería darte solo un mensaje…  
+quería darte algo especial hecho con amor.
+</p>
+
+<div class="contador" id="contador"></div>
+
+<button onclick="abrirCarta()">Abrir mi carta para ti 💌</button>
+
+<div class="carta" id="carta">
+
+<p>
+
+Britany,
+
+Hoy es un día muy especial, porque hoy celebramos tus 18 años, una etapa nueva en tu vida llena de sueños, oportunidades y momentos que estoy seguro serán hermosos.
+
+Quiero que sepas que me siento profundamente feliz de poder acompañarte, aunque sea a la distancia, en un momento tan importante para ti. Cumplir 18 años no es solo un cumpleaños más; es el comienzo de nuevas experiencias, nuevos caminos y nuevas metas que estoy seguro lograrás alcanzar, porque eres una persona increíble.
+
+A veces la distancia intenta separarnos en kilómetros, pero nunca ha podido separar lo que siento por ti. Porque si algo tengo claro es que mi cariño por ti sigue creciendo cada día, incluso cuando no puedo estar físicamente a tu lado.
+
+Me siento muy orgulloso de ti, de la persona que eres, de tu forma de ver la vida, de tu sonrisa y de todo lo que te hace tan especial.
+
+Hoy quiero desearte un cumpleaños lleno de alegría, de abrazos, de momentos hermosos y de recuerdos que te hagan sonreír siempre. Y aunque no pueda estar ahí contigo en este momento, quiero que recuerdes algo muy importante:
+
+Te quiero muchísimo.
+
+Y sin importar la distancia, el tiempo o los caminos que la vida nos ponga delante, mi corazón seguirá guardando un lugar muy especial para ti.
+
+Feliz cumpleaños, Britany.
+Felices 18 años.
+
+Con todo mi cariño, hoy y siempre. ❤️
+
+</p>
+
+</div>
+
+<h2>Nuestros recuerdos 📸</h2>
+<button onclick="fuegos()" style="margin-top:30px;">
+Te amo Britany ❤️
+</button>
+
+<canvas id="fireworks"></canvas>
+<div class="galeria">
+
+<img src="foto1.jpeg">
+<img src="foto2.jpeg">
+<img src="foto3.jpeg">
+
+</div>
+
+<div class="final">
+✨ Tú haces mi mundo más bonito ✨
+</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="pincel.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+let canvas=document.getElementById("fireworks");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function fuegos(){
+
+for(let i=0;i<80;i++){
+
+particles.push({
+x:canvas.width/2,
+y:canvas.height/2,
+vx:(Math.random()-0.5)*8,
+vy:(Math.random()-0.5)*8,
+life:100
+});
+
+}
+
+}
+
+function animar(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,3,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+
+if(p.life<=0){
+particles.splice(index,1);
+}
+
+});
+
+requestAnimationFrame(animar);
+
+}
+
+animar();
+
+function abrirCarta(){
+document.getElementById("carta").classList.add("mostrar");
+}
+
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+function abrirCarta(){
+document.getElementById("carta").classList.add("mostrar");
+document.getElementById("musica").play();
+}
+
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="shooting";
+s.style.left=Math.random()*100+"vw";
+s.style.top="0px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1000);
+},4000);
+
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(6+Math.random()*4)+"s";
+document.body.appendChild(heart);
+}
+
+document.addEventListener("click",e=>{
+let h=document.createElement("div");
+h.innerHTML="💖";
+h.style.position="fixed";
+h.style.left=e.clientX+"px";
+h.style.top=e.clientY+"px";
+h.style.fontSize="20px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),1000);
+});
+
+function contador(){
+
+let inicio=new Date("June 8, 2024 00:00:00").getTime();
+let ahora=new Date().getTime();
+
+let diff=ahora-inicio;
+
+let dias=Math.floor(diff/(1000*60*60*24));
+let horas=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+let minutos=Math.floor((diff%(1000*60*60))/(1000*60));
+
+document.getElementById("contador").innerHTML=
+"Llevamos juntos "+dias+" días "+horas+" horas "+minutos+" minutos ❤️";
+
+}
+
+setInterval(contador,1000);
+
+</script>
+
+</body>
+</html>
